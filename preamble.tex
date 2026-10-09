@@ -50,4 +50,15 @@
 \geometry{right=15mm}
 
 
-
+\usepackage{xstring}
+\makeatletter
+\newcommand{\CapitalizeFirst}[1]{%
+	\begingroup
+	\let\IeC\@firstofone
+	\protected@edef\dmitry@temp{#1}%
+	\noexpandarg
+	\expandafter\StrLeft\expandafter{\dmitry@temp}{1}[\dmitry@temp]%
+	\MakeUppercase{\dmitry@temp}%
+	\endgroup
+}
+\makeatother
